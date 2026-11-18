@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -35,16 +35,16 @@ public final class Model implements Artifact {
     }
 
     /** {@inheritDoc} */
-    public String id() { return id; }
+    public String getId() { return id; }
     /** {@inheritDoc} */
-    public String fullId() { return fullId; }
+    public String getFullId() { return fullId; }
 
     /**
      * Returns the problem that owns this model.
      *
      * @return the owning problem
      */
-    public Problem problem() { return problem; }
+    public Problem getProblem() { return problem; }
 
     /**
      * Reads and caches the MiniZinc source from {@code model.mzn}.
@@ -85,7 +85,7 @@ public final class Model implements Artifact {
                         String instanceId = MPMMine.firstNameToken(path.name());
                         discovered.add(new Instance(instanceId, fullId + instanceId, path, this));
                     }
-                    discovered.sort(Comparator.comparing(Instance::id));
+                    discovered.sort(Comparator.comparing(Instance::getId));
                     result = List.copyOf(discovered);
                     instances = result;
                 }
@@ -130,7 +130,7 @@ public final class Model implements Artifact {
                         String descriptionId = MPMMine.firstNameToken(path.name());
                         discovered.add(new Description(descriptionId, fullId + descriptionId, path, this, null));
                     }
-                    discovered.sort(Comparator.comparing(Description::id));
+                    discovered.sort(Comparator.comparing(Description::getId));
                     result = List.copyOf(discovered);
                     descriptions = result;
                 }

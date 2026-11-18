@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -35,9 +35,9 @@ public final class Instance implements Artifact {
     }
 
     /** {@inheritDoc} */
-    public String id() { return id; }
+    public String getId() { return id; }
     /** {@inheritDoc} */
-    public String fullId() { return fullId; }
+    public String getFullId() { return fullId; }
 
     /**
      * Returns the model that owns this instance.
@@ -82,7 +82,7 @@ public final class Instance implements Artifact {
                 String solutionId = MPMMine.firstNameToken(path.name());
                 discovered.add(new Solution(solutionId, fullId + solutionId, path, true, this));
             }
-            discovered.sort(Comparator.comparing(Solution::id));
+            discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
         } catch (FileNotFoundException e) {
             return List.of();
@@ -122,7 +122,7 @@ public final class Instance implements Artifact {
                 String nonSolutionId = MPMMine.firstNameToken(path.name());
                 discovered.add(new Solution(nonSolutionId, fullId + nonSolutionId, path, false, this));
             }
-            discovered.sort(Comparator.comparing(Solution::id));
+            discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
         } catch (FileNotFoundException e) {
             return List.of();
@@ -167,7 +167,7 @@ public final class Instance implements Artifact {
                                 descriptionId, fullId + descriptionId, path, model, this
                         ));
                     }
-                    discovered.sort(Comparator.comparing(Description::id));
+                    discovered.sort(Comparator.comparing(Description::getId));
                     result = List.copyOf(discovered);
                     descriptions = result;
                 }

@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -50,7 +50,7 @@ public final class Problem implements Artifact {
     }
 
     /** {@inheritDoc} */
-    public String id() { return id; }
+    public String getId() { return id; }
 
     /**
      * Returns the human-readable name of this problem.
@@ -95,7 +95,7 @@ public final class Problem implements Artifact {
     public Map<String, String> links() { return links; }
 
     /** {@inheritDoc} */
-    public String fullId() { return fullId; }
+    public String getFullId() { return fullId; }
 
     /**
      * Lists this problem's models in identifier order.
@@ -115,7 +115,7 @@ public final class Problem implements Artifact {
                         String modelId = MPMMine.firstNameToken(path.name());
                         discovered.add(new Model(modelId, fullId + modelId, path, this));
                     }
-                    discovered.sort(Comparator.comparing(Model::id));
+                    discovered.sort(Comparator.comparing(Model::getId));
                     result = List.copyOf(discovered);
                     models = result;
                 }

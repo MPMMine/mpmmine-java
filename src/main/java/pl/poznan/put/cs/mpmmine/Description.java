@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -33,9 +33,9 @@ public final class Description implements Artifact {
     }
 
     /** {@inheritDoc} */
-    public String id() { return id; }
+    public String getId() { return id; }
     /** {@inheritDoc} */
-    public String fullId() { return fullId; }
+    public String getFullId() { return fullId; }
 
     /**
      * Returns the model associated with this description, if any.

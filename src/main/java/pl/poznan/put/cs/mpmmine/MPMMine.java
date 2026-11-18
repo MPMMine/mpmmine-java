@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -152,7 +152,7 @@ public final class MPMMine implements AutoCloseable {
                         String id = firstNameToken(path.name());
                         discovered.add(readProblem(id, path));
                     }
-                    discovered.sort(Comparator.comparing(Problem::id));
+                    discovered.sort(Comparator.comparing(Problem::getId));
                     result = List.copyOf(discovered);
                     problems = result;
                 }

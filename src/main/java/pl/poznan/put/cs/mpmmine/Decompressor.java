@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;

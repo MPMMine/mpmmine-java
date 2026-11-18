@@ -1,4 +1,4 @@
-package com.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 /**
  * An item in the MPMMine hierarchy.
@@ -9,12 +9,12 @@ public sealed interface Artifact permits Problem, Model, Instance, Description, 
      *
      * @return the local artifact identifier
      */
-    String id();
+    String getId();
 
     /**
      * Returns the complete identifier for this artifact, including its ancestors.
      *
      * @return the complete artifact identifier
      */
-    String fullId();
+    String getFullId();
 }
