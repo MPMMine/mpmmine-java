@@ -82,7 +82,7 @@ public final class Model implements Artifact {
                 if (result == null) {
                     List<Instance> discovered = new ArrayList<>();
                     for (Backend path : backend.sub("instances").glob("I*")) {
-                        String instanceId = MPMMine.firstNameToken(path.name());
+                        String instanceId = MPMMine.firstNameToken(path.getName());
                         discovered.add(new Instance(instanceId, fullId + instanceId, path, this));
                     }
                     discovered.sort(Comparator.comparing(Instance::getId));
@@ -127,7 +127,7 @@ public final class Model implements Artifact {
                 if (result == null) {
                     List<Description> discovered = new ArrayList<>();
                     for (Backend path : backend.sub("descriptions").glob("D*")) {
-                        String descriptionId = MPMMine.firstNameToken(path.name());
+                        String descriptionId = MPMMine.firstNameToken(path.getName());
                         discovered.add(new Description(descriptionId, fullId + descriptionId, path, this, null));
                     }
                     discovered.sort(Comparator.comparing(Description::getId));

@@ -69,6 +69,8 @@ public final class MPMMine implements AutoCloseable {
         Path normalized = expandHome(path).toAbsolutePath().normalize();
         if (SQLiteBackend.matches(normalized)) {
             return new SQLiteBackend(normalized);
+        } else if (FileBackend.matches(normalized)) {
+            return new FileBackend(normalized);
         }
         throw new IllegalArgumentException("Cannot detect backend for path " + path
                 + "; only SQLite datasets are supported.");
@@ -149,7 +151,7 @@ public final class MPMMine implements AutoCloseable {
                 if (result == null) {
                     List<Problem> discovered = new ArrayList<>();
                     for (Backend path : backend.sub("problems").glob("P*")) {
-                        String id = firstNameToken(path.name());
+                        String id = firstNameToken(path.getName());
                         discovered.add(readProblem(id, path));
                     }
                     discovered.sort(Comparator.comparing(Problem::getId));
@@ -175,6 +177,42 @@ public final class MPMMine implements AutoCloseable {
     }
 
     /**
+     * Checks if the provided identifiers for instance, description, solution, and non-solution are all null.
+     *
+     * @param instanceId the instance identifier
+     * @param descriptionId the description identifier
+     * @param solutionId the solution identifier
+     * @param nonSolutionId the non-solution identifier
+     * @return true if all identifiers are null, false otherwise
+     */
+    private boolean checkIfValidId(String instanceId, String descriptionId, String solutionId, String nonSolutionId) {
+        return instanceId == null && descriptionId == null && solutionId == null && nonSolutionId == null;
+    }
+
+    /**
+     * Returns the artifact within an instance by its local identifier.
+     *
+     * @param instance the instance containing the artifact
+     * @param descriptionId the description identifier, or {@code null}
+     * @param solutionId the solution identifier, or {@code null}
+     * @param nonSolutionId the non-solution identifier, or {@code null}
+     * @return the matching artifact
+     * @throws IOException if the artifact cannot be accessed
+     * @throws SQLException if the backend query fails
+     */
+    private Artifact getInstanceArtifactById(Instance instance, String descriptionId, String solutionId, String nonSolutionId) throws IOException, SQLException {
+        if (descriptionId != null) {
+            return instance.getDescription(descriptionId);
+        }
+        if (solutionId != null) {
+            return instance.getSolution(solutionId);
+        }
+        if (nonSolutionId != null) {
+            return instance.getNonSolution(nonSolutionId);
+        }
+        return instance;
+    }
+    /**
      * Resolves a complete or shortened artifact id into a Problem, Model, Instance,
      * Description, or Solution.
      *
@@ -198,7 +236,7 @@ public final class MPMMine implements AutoCloseable {
 
         Problem problem = getProblem(problemId);
         if (modelId == null) {
-            if (instanceId != null || descriptionId != null || solutionId != null || nonSolutionId != null) {
+            if (!checkIfValidId(instanceId, descriptionId, solutionId, nonSolutionId)) {
                 throw invalidId(id);
             }
             return problem;
@@ -207,16 +245,7 @@ public final class MPMMine implements AutoCloseable {
         Model model = problem.getModel(modelId);
         if (instanceId != null) {
             Instance instance = model.getInstance(instanceId);
-            if (descriptionId != null) {
-                return instance.getDescription(descriptionId);
-            }
-            if (solutionId != null) {
-                return instance.getSolution(solutionId);
-            }
-            if (nonSolutionId != null) {
-                return instance.getNonSolution(nonSolutionId);
-            }
-            return instance;
+            return getInstanceArtifactById(instance, descriptionId, solutionId, nonSolutionId);
         }
         if (descriptionId != null) {
             if (solutionId != null || nonSolutionId != null) {
@@ -276,7 +305,7 @@ public final class MPMMine implements AutoCloseable {
                     stringMap(manifest, "links"),
                     path
             );
-        } catch (java.io.FileNotFoundException | NoSuchElementException e) {
+        } catch (java.io.FileNotFoundException | NoSuchElementException _) {
             throw new java.io.FileNotFoundException("Problem " + id + " does not exist");
         }
     }
@@ -411,6 +440,7 @@ public final class MPMMine implements AutoCloseable {
         if (stripped.isEmpty()) {
             throw new IOException("Invalid empty artifact directory name.");
         }
+        stripped = stripped.split("\\\\")[stripped.split("\\\\").length - 1];
         return stripped.split("\\s+", 2)[0];
     }
 

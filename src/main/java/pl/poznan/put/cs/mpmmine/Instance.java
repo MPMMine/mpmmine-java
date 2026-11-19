@@ -79,12 +79,12 @@ public final class Instance implements Artifact {
         try {
             List<Solution> discovered = new ArrayList<>();
             for (Backend path : backend.sub("solutions").glob("S*.dzn")) {
-                String solutionId = MPMMine.firstNameToken(path.name());
+                String solutionId = MPMMine.firstNameToken(path.getName());
                 discovered.add(new Solution(solutionId, fullId + solutionId, path, true, this));
             }
             discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
-        } catch (FileNotFoundException e) {
+        } catch (FileNotFoundException _) {
             return List.of();
         }
     }
@@ -119,12 +119,12 @@ public final class Instance implements Artifact {
         try {
             List<Solution> discovered = new ArrayList<>();
             for (Backend path : backend.sub("non solutions").glob("N*.dzn")) {
-                String nonSolutionId = MPMMine.firstNameToken(path.name());
+                String nonSolutionId = MPMMine.firstNameToken(path.getName());
                 discovered.add(new Solution(nonSolutionId, fullId + nonSolutionId, path, false, this));
             }
             discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
-        } catch (FileNotFoundException e) {
+        } catch (FileNotFoundException _) {
             return List.of();
         }
     }
@@ -162,7 +162,7 @@ public final class Instance implements Artifact {
                 if (result == null) {
                     List<Description> discovered = new ArrayList<>();
                     for (Backend path : backend.sub("descriptions").glob("D*.md")) {
-                        String descriptionId = MPMMine.firstNameToken(path.name());
+                        String descriptionId = MPMMine.firstNameToken(path.getName());
                         discovered.add(new Description(
                                 descriptionId, fullId + descriptionId, path, model, this
                         ));

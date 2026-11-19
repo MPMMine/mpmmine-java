@@ -57,42 +57,42 @@ public final class Problem implements Artifact {
      *
      * @return the problem name
      */
-    public String name() { return name; }
+    public String getName() { return name; }
 
     /**
      * Returns the tags declared for this problem.
      *
      * @return an immutable map of tag names to values
      */
-    public Map<String, String> tags() { return tags; }
+    public Map<String, String> getTags() { return tags; }
 
     /**
      * Returns the feature metadata declared for this problem.
      *
      * @return an immutable map of feature names to values
      */
-    public Map<String, Object> features() { return features; }
+    public Map<String, Object> getFeatures() { return features; }
 
     /**
      * Returns the alternative identifiers declared for this problem.
      *
      * @return an immutable map of identifier names to values
      */
-    public Map<String, String> alternativeIds() { return alternativeIds; }
+    public Map<String, String> getAlternativeIds() { return alternativeIds; }
 
     /**
      * Returns the references declared for this problem.
      *
      * @return an immutable list of reference metadata
      */
-    public List<Map<String, Object>> references() { return references; }
+    public List<Map<String, Object>> getReferences() { return references; }
 
     /**
      * Returns the links declared for this problem.
      *
      * @return an immutable map of link names to URLs
      */
-    public Map<String, String> links() { return links; }
+    public Map<String, String> getLinks() { return links; }
 
     /** {@inheritDoc} */
     public String getFullId() { return fullId; }
@@ -104,7 +104,7 @@ public final class Problem implements Artifact {
      * @throws IOException if the model entries cannot be read
      * @throws SQLException if the backend query fails
      */
-    public List<Model> models() throws IOException, SQLException {
+    public List<Model> getModels() throws IOException, SQLException {
         List<Model> result = models;
         if (result == null) {
             synchronized (this) {
@@ -112,7 +112,7 @@ public final class Problem implements Artifact {
                 if (result == null) {
                     List<Model> discovered = new ArrayList<>();
                     for (Backend path : backend.sub("models").glob("M*")) {
-                        String modelId = MPMMine.firstNameToken(path.name());
+                        String modelId = MPMMine.firstNameToken(path.getName());
                         discovered.add(new Model(modelId, fullId + modelId, path, this));
                     }
                     discovered.sort(Comparator.comparing(Model::getId));

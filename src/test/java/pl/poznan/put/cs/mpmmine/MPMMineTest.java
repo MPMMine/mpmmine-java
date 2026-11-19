@@ -19,16 +19,20 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class MPMMineTest {
-    private static final Path DATASET = Path.of(
+class MPMMineTest {
+    private static final Path DATASET_SQL = Path.of(
             "src", "main", "java", "pl", "poznan", "put", "cs", "mpmmine",
             "MPMMine-zstd-v0.2.0.20261012.sqlite"
     );
 
+    private static final Path DATASET_FILES = Path.of(
+            "C:", "Studia", "Doktorat", "MPMMine"
+    );
+
     @Test
-    @DisplayName("Reads dataset metadata and lists problems")
-    public void readsDatasetMetadataAndProblems() throws IOException, SQLException {
-        try (MPMMine mpmmine = new MPMMine(DATASET)) {
+    @DisplayName("Reads SQL dataset metadata and lists problems")
+    void readsSQLDatasetMetadataAndProblems() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
             assertFalse(mpmmine.datasetVersion().isBlank());
             assertFalse(mpmmine.libraryVersion().isBlank());
 
@@ -38,13 +42,25 @@ public class MPMMineTest {
     }
 
     @Test
-    @DisplayName("Reads P016 problem metadata and model hierarchy")
-    public void readsProblemAndModelHierarchy() throws IOException, SQLException {
-        try (MPMMine mpmmine = new MPMMine(DATASET)) {
+    @DisplayName("Reads File system dataset metadata and lists problems")
+    void readsFilesystemDatasetMetadataAndProblems() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_FILES)) {
+            assertFalse(mpmmine.datasetVersion().isBlank());
+            assertFalse(mpmmine.libraryVersion().isBlank());
+
+            List<Problem> problems = mpmmine.problems();
+            assertFalse(problems.isEmpty());
+        }
+    }
+
+    @Test
+    @DisplayName("Reads SQL P016 problem metadata and model hierarchy")
+    void readsSQLProblemAndModelHierarchy() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
             Problem problem = mpmmine.getProblem("P016");
             assertEquals("P016", problem.getId());
             assertEquals("MPMMine-P016", problem.getFullId());
-            assertFalse(problem.name().isBlank());
+            assertFalse(problem.getName().isBlank());
 
             Model model = problem.getModel("M001");
             assertEquals("M001", model.getId());
@@ -61,8 +77,8 @@ public class MPMMineTest {
 
     @Test
     @DisplayName("Resolves complete and shortened artifact identifiers")
-    public void resolvesArtifactIdentifiers() throws IOException, SQLException {
-        try (MPMMine mpmmine = new MPMMine(DATASET)) {
+    void resolvesArtifactIdentifiers() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
             assertInstanceOf(Problem.class, mpmmine.getArtifact("P016"));
             assertInstanceOf(Problem.class, mpmmine.getItem("MPMMine-P016"));
             assertInstanceOf(Model.class, mpmmine.getArtifact("MPMMine-P016M001"));
@@ -85,8 +101,8 @@ public class MPMMineTest {
 
     @Test
     @DisplayName("Reads instance descriptions and solution entries")
-    public void readsInstanceEntries() throws IOException, SQLException {
-        try (MPMMine mpmmine = new MPMMine(DATASET)) {
+    void readsInstanceEntries() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
             Model model = assertInstanceOf(
                     Model.class,
                     mpmmine.getArtifact("MPMMine-P016M001")
@@ -96,9 +112,9 @@ public class MPMMineTest {
             assertFalse(instance.solutions().isEmpty());
 
             Solution solution = instance.solutions().getFirst();
-            assertTrue(solution.isSolution());
+            assertTrue(solution.getIsSolution());
             assertFalse(solution.dzn().isBlank());
-            assertEquals(instance, solution.instance());
+            assertEquals(instance, solution.getInstance());
 
             assertThrows(IllegalArgumentException.class,
                     () -> instance.getSolution("N00001"));
@@ -107,8 +123,8 @@ public class MPMMineTest {
 
     @Test
     @DisplayName("Rejects malformed identifiers and missing artifacts")
-    public void rejectsInvalidIdentifiers() throws IOException, SQLException {
-        try (MPMMine mpmmine = new MPMMine(DATASET)) {
+    void rejectsInvalidIdentifiers() throws IOException, SQLException {
+        try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
             assertThrows(IllegalArgumentException.class,
                     () -> mpmmine.getArtifact("P16"));
             assertThrows(IllegalArgumentException.class,
@@ -122,7 +138,7 @@ public class MPMMineTest {
 
     @Test
     @DisplayName("Identity decompressor and Zstd decompressor handle payloads")
-    public void decompressesPayloads() throws IOException {
+    void decompressesPayloads() throws IOException {
         byte[] payload = "Test payload".getBytes(java.nio.charset.StandardCharsets.UTF_8);
 
         byte[] identityResult = Decompressor.identity().decompress(payload);
@@ -133,12 +149,12 @@ public class MPMMineTest {
     }
 
     @Test
-    @DisplayName("Opens and traverses the P016 hierarchy within a bounded time")
-    public void traversesHierarchyWithinTimeLimit() {
+    @DisplayName("Opens and traverses the SQL P016 hierarchy within a bounded time")
+    void traversesSQLHierarchyWithinTimeLimit() {
         assertTimeout(Duration.ofSeconds(10), () -> {
-            try (MPMMine mpmmine = new MPMMine(DATASET)) {
+            try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
                 Problem problem = mpmmine.getProblem("P016");
-                for (Model model : problem.models()) {
+                for (Model model : problem.getModels()) {
                     model.mzn();
                     for (Instance instance : model.instances()) {
                         instance.dzn();
@@ -151,10 +167,46 @@ public class MPMMineTest {
     }
 
     @Test
-    @DisplayName("Repeated artifact resolution remains within a bounded time")
-    public void repeatedArtifactResolutionWithinTimeLimit() {
+    @DisplayName("Opens and traverses the File system P016 hierarchy within a bounded time")
+    void traversesFilesystemHierarchyWithinTimeLimit() {
+        assertTimeout(Duration.ofSeconds(60), () -> {
+            try (MPMMine mpmmine = new MPMMine(DATASET_FILES)) {
+                Problem problem = mpmmine.getProblem("P016");
+                for (Model model : problem.getModels()) {
+                    model.mzn();
+                    for (Instance instance : model.instances()) {
+                        instance.dzn();
+                        instance.solutions();
+                        instance.nonSolutions();
+                    }
+                }
+            }
+        });
+    }
+
+    @Test
+    @DisplayName("Repeated SQL artifact resolution remains within a bounded time")
+    void repeatedSQLArtifactResolutionWithinTimeLimit() {
         assertTimeout(Duration.ofSeconds(5), () -> {
-            try (MPMMine mpmmine = new MPMMine(DATASET)) {
+            try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
+                Model model = assertInstanceOf(
+                        Model.class,
+                        mpmmine.getArtifact("MPMMine-P016M001")
+                );
+
+                for (int i = 0; i < 100; i++) {
+                    assertEquals(model.getFullId(),
+                            mpmmine.getArtifact("MPMMine-P016M001").getFullId());
+                }
+            }
+        });
+    }
+
+    @Test
+    @DisplayName("Repeated File system artifact resolution remains within a bounded time")
+    void repeatedFileSystemArtifactResolutionWithinTimeLimit() {
+        assertTimeout(Duration.ofSeconds(5), () -> {
+            try (MPMMine mpmmine = new MPMMine(DATASET_FILES)) {
                 Model model = assertInstanceOf(
                         Model.class,
                         mpmmine.getArtifact("MPMMine-P016M001")
@@ -170,9 +222,9 @@ public class MPMMineTest {
 
     @Test
     @DisplayName("Cached model source reads remain within a bounded time")
-    public void repeatedCachedReadsWithinTimeLimit() {
+    void repeatedCachedReadsWithinTimeLimit() {
         assertTimeout(Duration.ofSeconds(5), () -> {
-            try (MPMMine mpmmine = new MPMMine(DATASET)) {
+            try (MPMMine mpmmine = new MPMMine(DATASET_SQL)) {
                 Model model = assertInstanceOf(
                         Model.class,
                         mpmmine.getArtifact("MPMMine-P016M001")

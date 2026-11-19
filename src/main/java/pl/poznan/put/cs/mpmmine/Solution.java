@@ -11,7 +11,7 @@ public final class Solution implements Artifact {
     private final String id;
     private final String fullId;
     private final Backend backend;
-    private final boolean solution;
+    private final boolean isSolution;
     private final Instance instance;
 
     /**
@@ -20,14 +20,14 @@ public final class Solution implements Artifact {
      * @param id the local solution or non-solution identifier
      * @param fullId the complete artifact identifier
      * @param backend the backend view containing the DZN content
-     * @param solution {@code true} if this entry is a solution
+     * @param isSolution {@code true} if this entry is a solution
      * @param instance the instance this entry belongs to
      */
-    Solution(String id, String fullId, Backend backend, boolean solution, Instance instance) {
+    Solution(String id, String fullId, Backend backend, boolean isSolution, Instance instance) {
         this.id = Objects.requireNonNull(id);
         this.fullId = Objects.requireNonNull(fullId);
         this.backend = Objects.requireNonNull(backend);
-        this.solution = solution;
+        this.isSolution = isSolution;
         this.instance = Objects.requireNonNull(instance);
     }
 
@@ -41,14 +41,14 @@ public final class Solution implements Artifact {
      *
      * @return {@code true} for a solution; {@code false} for a non-solution
      */
-    public boolean isSolution() { return solution; }
+    public boolean getIsSolution() { return isSolution; }
 
     /**
      * Returns the instance to which this entry belongs.
      *
      * @return the owning instance
      */
-    public Instance instance() { return instance; }
+    public Instance getInstance() { return instance; }
 
     /**
      * Reads this entry's DZN data.

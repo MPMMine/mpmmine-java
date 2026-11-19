@@ -32,7 +32,7 @@ public final class SQLiteBackend extends Backend implements AutoCloseable {
     private static final Pattern VALID_DIR = Pattern.compile(
             "(?:problems|P\\d{3}.*|models|M\\d{3}.*|instances|I\\d{3}.*|descriptions|solutions|non solutions|docs)");
     private static final Pattern VALID_FILE = Pattern.compile(
-            "(?:[^.]+\\.(?:dzn|mzn|(?:\\w{1,3}\\.)?md|json)|LICENSE|VERSION|ACKNOWLEDGMENTS\\.md)");
+            "(?:[^.]+\\.(?:dzn|mzn|(?:\\w{1,3}\\.)?md|json)|LICENSE|VERSION)");
     private static final int ZSTD_DICTIONARY_SIZE = 512 * 1024;
 
     private final Connection connection;

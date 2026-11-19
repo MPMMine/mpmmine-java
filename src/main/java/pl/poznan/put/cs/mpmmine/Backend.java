@@ -24,7 +24,7 @@ public abstract class Backend implements AutoCloseable {
      *
      * @return this view's name
      */
-    public String name() {
+    public String getName() {
         return name;
     }
 
