@@ -26,7 +26,7 @@ class MPMMineTest {
     );
 
     private static final Path DATASET_FILES = Path.of(
-            "C:", "Studia", "Doktorat", "MPMMine"
+            System.getProperty("user.home"),"MPMMine"
     );
 
     @Test

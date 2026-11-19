@@ -73,7 +73,7 @@ public final class MPMMine implements AutoCloseable {
             return new FileBackend(normalized);
         }
         throw new IllegalArgumentException("Cannot detect backend for path " + path
-                + "; only SQLite datasets are supported.");
+                + "; only SQLite and File system datasets are supported.");
     }
 
     /**
@@ -440,7 +440,11 @@ public final class MPMMine implements AutoCloseable {
         if (stripped.isEmpty()) {
             throw new IOException("Invalid empty artifact directory name.");
         }
-        stripped = stripped.split("\\\\")[stripped.split("\\\\").length - 1];
+        if (stripped.contains("\\")){
+            stripped = stripped.split("\\\\")[stripped.split("\\\\").length - 1];
+        } else if (stripped.contains("/")) {
+            stripped = stripped.split("/")[stripped.split("/").length - 1];
+        }
         return stripped.split("\\s+", 2)[0];
     }
 
