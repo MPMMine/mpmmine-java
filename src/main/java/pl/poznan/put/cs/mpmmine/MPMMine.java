@@ -440,7 +440,7 @@ public final class MPMMine implements AutoCloseable {
         if (stripped.isEmpty()) {
             throw new IOException("Invalid empty artifact directory name.");
         }
-        if (stripped.contains("\\")){
+        if (stripped.contains("\\")) {
             stripped = stripped.split("\\\\")[stripped.split("\\\\").length - 1];
         } else if (stripped.contains("/")) {
             stripped = stripped.split("/")[stripped.split("/").length - 1];
