@@ -1,4 +1,4 @@
-package pl.poznan.put.cs.mpmmine;
+package pl.poznan.put.mpmmine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;

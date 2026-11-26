@@ -1,4 +1,4 @@
-package pl.poznan.put.cs.mpmmine;
+package pl.poznan.put.mpmmine;
 
 import com.github.luben.zstd.Zstd;
 import com.github.luben.zstd.ZstdCompressCtx;

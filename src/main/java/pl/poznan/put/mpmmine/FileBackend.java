@@ -1,4 +1,4 @@
-package pl.poznan.put.cs.mpmmine;
+package pl.poznan.put.mpmmine;
 
 import java.io.IOException;
 import java.nio.file.DirectoryStream;
