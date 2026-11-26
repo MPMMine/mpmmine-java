@@ -5,7 +5,7 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>pl.poznan.put.mpmmine</groupId>
+    <groupId>pl.poznan.put.cs.mpmmine</groupId>
     <artifactId>mpmmine-java</artifactId>
     <version>1.0.0.20261126</version>
     <name>MPMMine Java</name>
@@ -22,7 +22,7 @@
     <developers>
         <developer>
             <name>Jakub Wiśniowski</name>
-            <email>jakub.wisniowski@cs.put.poznan/pl</email>
+            <email>jakub.wisniowski@cs.put.poznan.pl</email>
         </developer>
     </developers>
 
