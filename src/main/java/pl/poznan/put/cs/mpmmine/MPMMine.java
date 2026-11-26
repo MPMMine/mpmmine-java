@@ -305,7 +305,7 @@ public final class MPMMine implements AutoCloseable {
                     stringMap(manifest, "links"),
                     path
             );
-        } catch (java.io.FileNotFoundException | NoSuchElementException _) {
+        } catch (java.io.FileNotFoundException | NoSuchElementException e) {
             throw new java.io.FileNotFoundException("Problem " + id + " does not exist");
         }
     }
@@ -424,8 +424,9 @@ public final class MPMMine implements AutoCloseable {
     static <T> T firstMatch(List<T> matches, String message) throws java.io.FileNotFoundException {
         if (matches.isEmpty()) {
             throw new java.io.FileNotFoundException(message);
+
         }
-        return matches.getFirst();
+        return matches.get(0);
     }
 
     /**

@@ -11,11 +11,10 @@ import java.util.List;
 public class FileBackend extends Backend{
 
     public FileBackend(Path root) {
-
+        super(root.toString());
         if (Files.notExists(root)) {
             throw new IllegalArgumentException("Root path does not exist: " + root);
         }
-        super(root.toString());
     }
 
     @Override

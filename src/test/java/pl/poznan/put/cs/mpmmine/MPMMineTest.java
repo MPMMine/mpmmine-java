@@ -111,7 +111,7 @@ class MPMMineTest {
 
             assertFalse(instance.solutions().isEmpty());
 
-            Solution solution = instance.solutions().getFirst();
+            Solution solution = instance.solutions().get(0);
             assertTrue(solution.getIsSolution());
             assertFalse(solution.dzn().isBlank());
             assertEquals(instance, solution.getInstance());

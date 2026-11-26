@@ -27,3 +27,4 @@ logs/
 *.bak
 
 *\.sqlite
+*\.7z

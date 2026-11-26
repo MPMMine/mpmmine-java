@@ -84,7 +84,7 @@ public final class Instance implements Artifact {
             }
             discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
-        } catch (FileNotFoundException _) {
+        } catch (FileNotFoundException e) {
             return List.of();
         }
     }
@@ -124,7 +124,7 @@ public final class Instance implements Artifact {
             }
             discovered.sort(Comparator.comparing(Solution::getId));
             return List.copyOf(discovered);
-        } catch (FileNotFoundException _) {
+        } catch (FileNotFoundException e) {
             return List.of();
         }
     }
