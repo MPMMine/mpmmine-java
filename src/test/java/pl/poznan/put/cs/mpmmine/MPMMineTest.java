@@ -1,4 +1,4 @@
-package pl.poznan.put.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -21,12 +21,11 @@ import org.junit.jupiter.api.Test;
 
 class MPMMineTest {
     private static final Path DATASET_SQL = Path.of(
-            "src", "main", "java", "pl", "poznan", "put", "cs", "mpmmine",
-            "MPMMine-zstd-v0.2.0.20261012.sqlite"
+            "C:\\Studia\\Doktorat\\MPMMine SQLite\\MPMMine-zstd-v0.2.0.20261012.sqlite"
     );
 
     private static final Path DATASET_FILES = Path.of(
-            System.getProperty("user.home"),"MPMMine"
+            "C:\\Studia\\Doktorat\\MPMMine"
     );
 
     @Test

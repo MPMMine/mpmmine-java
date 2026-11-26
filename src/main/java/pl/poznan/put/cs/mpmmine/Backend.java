@@ -1,4 +1,4 @@
-package pl.poznan.put.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import java.io.IOException;
 import java.sql.SQLException;

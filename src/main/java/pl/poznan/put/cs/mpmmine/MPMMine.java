@@ -1,4 +1,4 @@
-package pl.poznan.put.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;

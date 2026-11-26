@@ -1,4 +1,4 @@
-package pl.poznan.put.mpmmine;
+package pl.poznan.put.cs.mpmmine;
 
 import com.github.luben.zstd.ZstdInputStream;
 
