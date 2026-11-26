@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -437,16 +438,16 @@ public final class MPMMine implements AutoCloseable {
      * @throws IOException if the name is empty or contains only whitespace
      */
     static String firstNameToken(String name) throws IOException {
-        String stripped = name.strip();
-        if (stripped.isEmpty()) {
+        Path fileName;
+        try {
+            fileName = Path.of(name.strip()).getFileName();
+        } catch (InvalidPathException e) {
+            throw new IOException("Invalid artifact directory name: " + name, e);
+        }
+        if (fileName == null || fileName.toString().isEmpty()) {
             throw new IOException("Invalid empty artifact directory name.");
         }
-        if (stripped.contains("\\")) {
-            stripped = stripped.split("\\\\")[stripped.split("\\\\").length - 1];
-        } else if (stripped.contains("/")) {
-            stripped = stripped.split("/")[stripped.split("/").length - 1];
-        }
-        return stripped.split("\\s+", 2)[0];
+        return fileName.toString().strip().split("\\s+", 2)[0];
     }
 
     /**
