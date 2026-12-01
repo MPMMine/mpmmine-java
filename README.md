@@ -1,3 +1,5 @@
+![image](https://github.com/MPMMine/MPMMine/raw/main/docs/assets/banner.png)
+
 # MPMMine Java
 
 ![Java](https://img.shields.io/badge/Java-17+-blue)
